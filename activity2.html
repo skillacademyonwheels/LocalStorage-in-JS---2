@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS</title>
+</head>
+<body>
+    <h1>JS JSON Handling</h1>
+    <p>Enter a JSON String</p>
+    <input type="text" id="jsonInput" placeholder='Enter JSON data e.g. {"name":"John","age":30}'>
+    <button id="parseButton">Parse JSON</button>
+
+    <button id="saveButton">Save to LS</button>
+
+    <button id="loadButton">Load from LS</button>
+
+    <pre id="jsonOutput"></pre>
+
+    <script>
+        const parseButton = document.getElementById('parseButton');
+        const jsonInput = document.getElementById('jsonInput');
+        const jsonOutput = document.getElementById('jsonOutput');
+
+        const saveButton = document.getElementById('saveButton');
+        const loadButton = document.getElementById('loadButton');
+
+        parseButton.addEventListener('click', () => {
+            try {
+                const jsonData = jsonInput.value;
+                const parseData = JSON.parse(jsonData);
+                jsonOutput.textContent = JSON.stringify(parseData, null, 2);
+
+            }
+            catch (error) {
+                jsonOutput.textContent = 'Invalid JSON string';
+            }
+        })
+
+        saveButton.addEventListener('click', () => {
+        
+            localStorage.setItem('jsonData', jsonInput.value);
+            jsonOutput.textContent = 'JSON data saved to Local Storage';
+        })
+
+        loadButton.addEventListener('click', () => {
+            const jsonData = localStorage.getItem('jsonData');
+            if (jsonData) {
+                jsonOutput.textContent = jsonData;
+            } else {
+                jsonOutput.textContent = 'No data found in Local Storage';
+            }
+        })
+
+    </script>
+</body>
+</html>

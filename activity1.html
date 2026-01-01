@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Local Storage Example</h1>
+    <input type="text" id="dataInput" placeholder="Enter some data">
+    <button id="saveButton">Save to Local Storage</button>
+    <button id="loadButton">Load from Local Storage</button>
+
+    <p id="output"></p>
+    <script>
+        saveButton = document.getElementById('saveButton');
+        loadButton = document.getElementById('loadButton');
+        dataInput = document.getElementById('dataInput');
+        output = document.getElementById('output');
+
+        saveButton.addEventListener('click',()=>{
+            localStorage.setItem('myData', dataInput.value);
+            output.textContent = 'Data saved!';
+        })
+
+        loadButton.addEventListener('click',()=>{
+            const data = localStorage.getItem('myData');
+            dataInput.value = data;
+            output.textContent = data;
+        })
+    </script>
+</body>
+</html>
